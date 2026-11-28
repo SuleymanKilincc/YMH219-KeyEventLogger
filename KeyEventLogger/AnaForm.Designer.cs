@@ -33,6 +33,7 @@ namespace KeyEventLogger
             btnBaslat = new Button();
             btnDurdur = new Button();
             btnTemizle = new Button();
+            btnKaydet = new Button();
             chkKeyUp = new CheckBox();
             tlpAna = new TableLayoutPanel();
             pnlDeneme = new Panel();
@@ -63,6 +64,7 @@ namespace KeyEventLogger
             pnlUst.Controls.Add(btnBaslat);
             pnlUst.Controls.Add(btnDurdur);
             pnlUst.Controls.Add(btnTemizle);
+            pnlUst.Controls.Add(btnKaydet);
             pnlUst.Controls.Add(chkKeyUp);
             pnlUst.Dock = DockStyle.Top;
             pnlUst.Location = new Point(0, 0);
@@ -116,6 +118,17 @@ namespace KeyEventLogger
             btnTemizle.Text = "Temizle";
             btnTemizle.UseVisualStyleBackColor = true;
             btnTemizle.Click += btnTemizle_Click;
+            // 
+            // btnKaydet
+            // 
+            btnKaydet.Location = new Point(704, 11);
+            btnKaydet.Name = "btnKaydet";
+            btnKaydet.Size = new Size(130, 34);
+            btnKaydet.TabIndex = 5;
+            btnKaydet.TabStop = false;
+            btnKaydet.Text = ".txt Kaydet";
+            btnKaydet.UseVisualStyleBackColor = true;
+            btnKaydet.Click += btnKaydet_Click;
             //
             // chkKeyUp
             //
@@ -304,6 +317,7 @@ namespace KeyEventLogger
         private Button btnBaslat;
         private Button btnDurdur;
         private Button btnTemizle;
+        private Button btnKaydet;
         private CheckBox chkKeyUp;
         private TableLayoutPanel tlpAna;
         private Panel pnlDeneme;

@@ -107,6 +107,39 @@ namespace KeyEventLogger
             txtDeneme.Focus();
         }
 
+        private void btnKaydet_Click(object sender, EventArgs e)
+        {
+            if (_kaydedici.Kayitlar.Count == 0)
+            {
+                MessageBox.Show("Kaydedilecek kayıt yok. Önce Başlat'a basıp birkaç tuşa basın.",
+                    "Key Event Logger", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtDeneme.Focus();
+                return;
+            }
+
+            using var dialog = new SaveFileDialog
+            {
+                Title = "Kayıtları .txt olarak kaydet",
+                Filter = "Metin dosyası (*.txt)|*.txt",
+                FileName = $"tus-kayitlari-{DateTime.Now:yyyyMMdd-HHmmss}.txt"
+            };
+
+            if (dialog.ShowDialog(this) == DialogResult.OK)
+            {
+                try
+                {
+                    KayitDosyasi.TxtOlarakKaydet(_kaydedici.Kayitlar, dialog.FileName);
+                    DurumYaz($"{_kaydedici.Kayitlar.Count} kayıt kaydedildi: {dialog.FileName}");
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    MessageBox.Show($"Dosya yazılamadı:\n{ex.Message}",
+                        "Kayıt hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            txtDeneme.Focus();
+        }
+
         private void chkKeyUp_CheckedChanged(object sender, EventArgs e)
         {
             txtDeneme.Focus();
