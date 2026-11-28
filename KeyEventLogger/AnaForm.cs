@@ -13,6 +13,7 @@ namespace KeyEventLogger
     {
         private readonly TusKaydedici _kaydedici = new();
         private bool _pencereAktif;
+        private bool _filtreAktif;
 
         public AnaForm()
         {
@@ -29,6 +30,9 @@ namespace KeyEventLogger
             GostergeyiGuncelle();
             IstatistigiGuncelle();
             KayitSayisiniGuncelle();
+
+            dtpBaslangic.Value = DateTime.Now;
+            dtpBitis.Value = DateTime.Now.AddHours(1);
         }
 
         // ---------------------------------------------------------------
@@ -140,6 +144,37 @@ namespace KeyEventLogger
             txtDeneme.Focus();
         }
 
+        private void btnFiltrele_Click(object sender, EventArgs e)
+        {
+            // Kayıtlar bugüne ait; seçilen saatleri bugünün tarihiyle birleştiriyoruz.
+            DateTime baslangic = DateTime.Today + dtpBaslangic.Value.TimeOfDay;
+            DateTime bitis = DateTime.Today + dtpBitis.Value.TimeOfDay;
+
+            if (bitis < baslangic)
+            {
+                MessageBox.Show("Bitiş saati başlangıç saatinden önce olamaz.",
+                    "Filtre", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDeneme.Focus();
+                return;
+            }
+
+            _filtreAktif = true;
+            btnFiltreKaldir.Enabled = true;
+            List<TusKaydi> sonuc = _kaydedici.Filtrele(baslangic, bitis);
+            ListeyiDoldur(sonuc);
+            DurumYaz($"Filtre: {baslangic:HH:mm:ss} – {bitis:HH:mm:ss} arası {sonuc.Count} kayıt.");
+            txtDeneme.Focus();
+        }
+
+        private void btnFiltreKaldir_Click(object sender, EventArgs e)
+        {
+            _filtreAktif = false;
+            btnFiltreKaldir.Enabled = false;
+            ListeyiYenidenDoldur();
+            DurumYaz("Filtre kaldırıldı.");
+            txtDeneme.Focus();
+        }
+
         private void chkKeyUp_CheckedChanged(object sender, EventArgs e)
         {
             txtDeneme.Focus();
@@ -151,21 +186,33 @@ namespace KeyEventLogger
 
         private void Kaydedici_KayitEklendi(object? sender, TusKaydi kayit)
         {
-            lstKayitlar.Items.Add(kayit);
-            lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;   // en alta kaydır
+            if (!_filtreAktif)   // filtre açıkken liste, filtrelenmiş görüntüyü korur
+            {
+                lstKayitlar.Items.Add(kayit);
+                lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;   // en alta kaydır
+            }
             KayitSayisiniGuncelle();
             IstatistigiGuncelle();
         }
 
         private void ListeyiYenidenDoldur()
         {
+            ListeyiDoldur(_kaydedici.Kayitlar);
+        }
+
+        private void ListeyiDoldur(IEnumerable<TusKaydi> kayitlar)
+        {
             lstKayitlar.BeginUpdate();
             lstKayitlar.Items.Clear();
-            foreach (TusKaydi kayit in _kaydedici.Kayitlar)
+            foreach (TusKaydi kayit in kayitlar)
             {
                 lstKayitlar.Items.Add(kayit);
             }
             lstKayitlar.EndUpdate();
+            if (lstKayitlar.Items.Count > 0)
+            {
+                lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;
+            }
             KayitSayisiniGuncelle();
             IstatistigiGuncelle();
         }
@@ -199,7 +246,10 @@ namespace KeyEventLogger
 
         private void KayitSayisiniGuncelle()
         {
-            lblKayitlar.Text = $"Kayıtlar ({lstKayitlar.Items.Count})\r\n" +
+            string baslik = _filtreAktif
+                ? $"Kayıtlar ({lstKayitlar.Items.Count} / {_kaydedici.Kayitlar.Count}, filtre açık)"
+                : $"Kayıtlar ({lstKayitlar.Items.Count})";
+            lblKayitlar.Text = baslik + "\r\n" +
                                "saat · olay · tuş · karakter · değiştirici";
         }
 

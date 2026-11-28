@@ -44,6 +44,13 @@ namespace KeyEventLogger
             lblKayitlar = new Label();
             pnlSag = new Panel();
             grpIstatistik = new GroupBox();
+            grpFiltre = new GroupBox();
+            lblBaslangic = new Label();
+            dtpBaslangic = new DateTimePicker();
+            lblBitis = new Label();
+            dtpBitis = new DateTimePicker();
+            btnFiltrele = new Button();
+            btnFiltreKaldir = new Button();
             lstEnSik = new ListBox();
             lblEnSik = new Label();
             lblToplam = new Label();
@@ -55,6 +62,7 @@ namespace KeyEventLogger
             pnlKayitlar.SuspendLayout();
             pnlSag.SuspendLayout();
             grpIstatistik.SuspendLayout();
+            grpFiltre.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
             //
@@ -219,6 +227,7 @@ namespace KeyEventLogger
             //
             // pnlSag
             //
+            pnlSag.Controls.Add(grpFiltre);
             pnlSag.Controls.Add(grpIstatistik);
             pnlSag.Dock = DockStyle.Fill;
             pnlSag.Name = "pnlSag";
@@ -237,6 +246,84 @@ namespace KeyEventLogger
             grpIstatistik.TabIndex = 0;
             grpIstatistik.TabStop = false;
             grpIstatistik.Text = "İstatistik";
+            //
+            //
+            // grpFiltre
+            //
+            grpFiltre.Controls.Add(btnFiltreKaldir);
+            grpFiltre.Controls.Add(btnFiltrele);
+            grpFiltre.Controls.Add(dtpBitis);
+            grpFiltre.Controls.Add(lblBitis);
+            grpFiltre.Controls.Add(dtpBaslangic);
+            grpFiltre.Controls.Add(lblBaslangic);
+            grpFiltre.Dock = DockStyle.Top;
+            grpFiltre.Name = "grpFiltre";
+            grpFiltre.Size = new Size(260, 160);
+            grpFiltre.TabIndex = 1;
+            grpFiltre.TabStop = false;
+            grpFiltre.Text = "Saat aralığına göre filtrele";
+            //
+            // lblBaslangic
+            //
+            lblBaslangic.AutoSize = true;
+            lblBaslangic.Location = new Point(10, 30);
+            lblBaslangic.Name = "lblBaslangic";
+            lblBaslangic.TabIndex = 0;
+            lblBaslangic.Text = "Başlangıç:";
+            //
+            // dtpBaslangic
+            //
+            dtpBaslangic.CustomFormat = "HH:mm:ss";
+            dtpBaslangic.Format = DateTimePickerFormat.Custom;
+            dtpBaslangic.Location = new Point(95, 26);
+            dtpBaslangic.Name = "dtpBaslangic";
+            dtpBaslangic.ShowUpDown = true;
+            dtpBaslangic.Size = new Size(120, 27);
+            dtpBaslangic.TabIndex = 1;
+            dtpBaslangic.TabStop = false;
+            //
+            // lblBitis
+            //
+            lblBitis.AutoSize = true;
+            lblBitis.Location = new Point(10, 68);
+            lblBitis.Name = "lblBitis";
+            lblBitis.TabIndex = 2;
+            lblBitis.Text = "Bitiş:";
+            //
+            // dtpBitis
+            //
+            dtpBitis.CustomFormat = "HH:mm:ss";
+            dtpBitis.Format = DateTimePickerFormat.Custom;
+            dtpBitis.Location = new Point(95, 64);
+            dtpBitis.Name = "dtpBitis";
+            dtpBitis.ShowUpDown = true;
+            dtpBitis.Size = new Size(120, 27);
+            dtpBitis.TabIndex = 3;
+            dtpBitis.TabStop = false;
+            //
+            // btnFiltrele
+            //
+            btnFiltrele.Location = new Point(10, 108);
+            btnFiltrele.Name = "btnFiltrele";
+            btnFiltrele.Size = new Size(100, 32);
+            btnFiltrele.TabIndex = 4;
+            btnFiltrele.TabStop = false;
+            btnFiltrele.Text = "Filtrele";
+            btnFiltrele.UseVisualStyleBackColor = true;
+            btnFiltrele.Click += btnFiltrele_Click;
+            //
+            // btnFiltreKaldir
+            //
+            btnFiltreKaldir.Enabled = false;
+            btnFiltreKaldir.Location = new Point(116, 108);
+            btnFiltreKaldir.Name = "btnFiltreKaldir";
+            btnFiltreKaldir.Size = new Size(120, 32);
+            btnFiltreKaldir.TabIndex = 5;
+            btnFiltreKaldir.TabStop = false;
+            btnFiltreKaldir.Text = "Filtreyi kaldır";
+            btnFiltreKaldir.UseVisualStyleBackColor = true;
+            btnFiltreKaldir.Click += btnFiltreKaldir_Click;
+            // 
             // lstEnSik
             //
             lstEnSik.Dock = DockStyle.Fill;
@@ -304,6 +391,8 @@ namespace KeyEventLogger
             pnlKayitlar.ResumeLayout(false);
             pnlSag.ResumeLayout(false);
             grpIstatistik.ResumeLayout(false);
+            grpFiltre.ResumeLayout(false);
+            grpFiltre.PerformLayout();
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
             ResumeLayout(false);
@@ -328,6 +417,13 @@ namespace KeyEventLogger
         private Label lblKayitlar;
         private Panel pnlSag;
         private GroupBox grpIstatistik;
+        private GroupBox grpFiltre;
+        private Label lblBaslangic;
+        private DateTimePicker dtpBaslangic;
+        private Label lblBitis;
+        private DateTimePicker dtpBitis;
+        private Button btnFiltrele;
+        private Button btnFiltreKaldir;
         private ListBox lstEnSik;
         private Label lblEnSik;
         private Label lblToplam;
